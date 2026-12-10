@@ -28,29 +28,15 @@
    IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include <cstdlib>
-#include <fcntl.h>
-#include <fstream>
-#include <stdlib.h>
-#include <stdio.h>
-#include <string>
-
+#include <cstdio>
+#include <cstring>
 #include <sys/sysinfo.h>
 #define _REALLY_INCLUDE_SYS__SYSTEM_PROPERTIES_H_
 #include <sys/_system_properties.h>
 
-#include <android-base/properties.h>
-
-#include "property_service.h"
-#include "util.h"
 #include "vendor_init.h"
 
-char const *heapstartsize;
-char const *heapgrowthlimit;
-char const *heapsize;
-char const *heapminfree;
-char const *heapmaxfree;
-char const *model;
+namespace {
 
 void property_override(char const prop[], char const value[], bool add = true)
 {
@@ -63,32 +49,32 @@ void property_override(char const prop[], char const value[], bool add = true)
     }
 }
 
-void property_override_dual(char const system_prop[], char const vendor_prop[],
-    char const value[])
+void set_ro_product_prop(char const prop[], char const value[])
 {
-    property_override(system_prop, value);
-    property_override(vendor_prop, value);
+    static const char* const kSources[] = {
+        "", "odm.", "product.", "system.", "system_ext.", "vendor.",
+    };
+    for (const char* source : kSources) {
+        char buf[64];
+        snprintf(buf, sizeof(buf), "ro.product.%s%s", source, prop);
+        property_override(buf, value, source[0] == '\0');
+    }
 }
 
-void check_device()
+}  // namespace
+
+void vendor_load_properties()
 {
-   struct sysinfo sys;
+    struct sysinfo sys;
+    sysinfo(&sys);
 
-   sysinfo(&sys);
-
-   if (sys.totalram > 3072ull * 1024 * 1024) {
-        model = "Lenovo K6 Power";
-        property_override("ro.power_profile.override", "power_profile_k6p");
-    } else if (sys.totalram > 2048ull * 1024 * 1024) {
+    char const *model;
+    if (sys.totalram > 2048ull * 1024 * 1024) {
         model = "Lenovo K6 Power";
         property_override("ro.power_profile.override", "power_profile_k6p");
     } else {
         model = "Lenovo K6";
     }
-}
 
-void vendor_load_properties()
-{
-    check_device();
-    property_override_dual("ro.product.model", "ro.vendor.product.model", model);
+    set_ro_product_prop("model", model);
 }

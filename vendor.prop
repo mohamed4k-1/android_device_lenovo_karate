@@ -1,8 +1,8 @@
 # Audio
-persist.audio.calfile0=/vendor/etc/acdbdata/msm8937-karate-snd-card/Bluetooth_cal.acdb
-persist.audio.calfile1=/vendor/etc/acdbdata/msm8937-karate-snd-card/General_cal.acdb
-persist.audio.calfile2=/vendor/etc/acdbdata/msm8937-karate-snd-card/Global_cal.acdb
-persist.audio.calfile3=/vendor/etc/acdbdata/msm8937-karate-snd-card/Handset_cal.acdb
-persist.audio.calfile4=/vendor/etc/acdbdata/msm8937-karate-snd-card/Hdmi_cal.acdb
-persist.audio.calfile5=/vendor/etc/acdbdata/msm8937-karate-snd-card/Headset_cal.acdb
-persist.audio.calfile6=/vendor/etc/acdbdata/msm8937-karate-snd-card/Speaker_cal.acdb
+persist.vendor.audio.calfile0=/vendor/etc/acdbdata/msm8937-karate-snd-card/Bluetooth_cal.acdb
+persist.vendor.audio.calfile1=/vendor/etc/acdbdata/msm8937-karate-snd-card/General_cal.acdb
+persist.vendor.audio.calfile2=/vendor/etc/acdbdata/msm8937-karate-snd-card/Global_cal.acdb
+persist.vendor.audio.calfile3=/vendor/etc/acdbdata/msm8937-karate-snd-card/Handset_cal.acdb
+persist.vendor.audio.calfile4=/vendor/etc/acdbdata/msm8937-karate-snd-card/Hdmi_cal.acdb
+persist.vendor.audio.calfile5=/vendor/etc/acdbdata/msm8937-karate-snd-card/Headset_cal.acdb
+persist.vendor.audio.calfile6=/vendor/etc/acdbdata/msm8937-karate-snd-card/Speaker_cal.acdb

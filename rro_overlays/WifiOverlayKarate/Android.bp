@@ -1,0 +1,6 @@
+runtime_resource_overlay {
+    name: "WifiOverlayKarate",
+    theme: "WifiOverlayKarate",
+    sdk_version: "current",
+    product_specific: true
+}

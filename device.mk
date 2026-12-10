@@ -22,8 +22,6 @@ $(call inherit-product, device/lenovo/karate-common/karate.mk)
 DEVICE_PACKAGE_OVERLAYS += \
     $(DEVICE_PATH)/overlay
 
-# Properties
--include $(DEVICE_PATH)/vendor_prop.mk
 
 # Audio configuration
 PRODUCT_COPY_FILES += \
@@ -45,5 +43,9 @@ PRODUCT_PACKAGES += \
 # Keylayouts
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/keylayout/msm8937-karate-snd-card_Button_Jack.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/msm8937-karate-snd-card_Button_Jack.kl
+
+# Overlays
+PRODUCT_PACKAGES += \
+    WifiOverlayKarate
 
 $(call inherit-product-if-exists, vendor/lenovo/karate/karate-vendor.mk)

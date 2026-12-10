@@ -29,7 +29,7 @@ TARGET_INIT_VENDOR_LIB := //$(DEVICE_PATH):libinit_karate
 TARGET_RECOVERY_DEVICE_MODULES := libinit_karate
 
 # Kernel
-TARGET_KERNEL_CONFIG := karate_defconfig
+TARGET_KERNEL_CONFIG := karate-perf_defconfig
 
 # Properties
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
