@@ -1,3 +1,6 @@
+# Bluetooth
+bluetooth.device.default_name=Lenovo K6
+
 # Audio
 persist.vendor.audio.calfile0=/vendor/etc/acdbdata/msm8937-karate-snd-card/Bluetooth_cal.acdb
 persist.vendor.audio.calfile1=/vendor/etc/acdbdata/msm8937-karate-snd-card/General_cal.acdb

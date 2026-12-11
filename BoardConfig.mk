@@ -21,9 +21,6 @@ include device/lenovo/karate-common/BoardConfigCommon.mk
 # Assert
 TARGET_OTA_ASSERT_DEVICE := K33,karate
 
-# Bluetooth
-BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := $(DEVICE_PATH)/bluetooth
-
 # Init
 TARGET_INIT_VENDOR_LIB := //$(DEVICE_PATH):libinit_karate
 TARGET_RECOVERY_DEVICE_MODULES := libinit_karate
